@@ -80,3 +80,39 @@ app.post('/customer', async (req, res) => {
 app.listen(port, () => {
   console.log(`App is available on port: ${port}`);
 });
+
+
+//my code
+
+app.get('/api/weather', async (req, res) => {
+  const city = req.query.city;
+  if (!city) {
+    return res.status(400).json({ message: 'Please provide a city' });
+  }
+
+  try {
+    const geoRes = await fetch(
+      `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1`
+    );
+    const geo = await geoRes.json();
+    if (!geo.results) {
+      return res.status(404).json({ message: 'City not found' });
+    }
+    const { latitude, longitude, name, admin1 } = geo.results[0];
+
+    const weatherRes = await fetch(
+      `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}` +
+        '&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max' +
+        '&temperature_unit=fahrenheit&timezone=auto'
+    );
+    if (!weatherRes.ok) {
+      throw new Error(`Weather API returned ${weatherRes.status}`);
+    }
+    const weather = await weatherRes.json();
+
+    res.json({ city: name, state: admin1, daily: weather.daily });
+  } catch (error) {
+    console.log(error);
+    res.status(500).json({ message: 'Could not get the weather' });
+  }
+});
