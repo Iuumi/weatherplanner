@@ -1,11 +1,7 @@
 .body{
     font-family: 'Courier New', Courier, monospace;
 }
-.planner{
-    text-align: center;
-    margin: 5px;
-    padding: 10px;
-}
+
 ul{
     list-style-type: none; 
     padding: 0; 
@@ -25,3 +21,10 @@ ul{
     text-align: center;
     margin:5px;
 }
+
+.planner{
+    text-align: center;
+    margin: 5px;
+    padding: 10px;
+}
+
