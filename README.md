@@ -1,6 +1,13 @@
 # table of contents
 ## [about](#weatherplanner)
+#### - 
 ## [developer manual](#developer-manual)
+#### - [overview](#overview)
+#### - [installation](#installation)
+#### - [running weatherplanner](#runnning-weatherplanner)
+#### - [tests](#tests)
+#### - [about api](#api)
+#### - [known bugs & roadmap](#known-bugs)
 
 # weatherplanner
 
@@ -110,4 +117,4 @@ saves a new plan to the database.
 ## known bugs
 - rain chance will be null for far off dates
 - plans are added into one database currently, so right now this site is not ready to be released to the public
-- roadmap: adding accounts, being able to edit a plan, adding more than one location
+#### roadmap: adding accounts, being able to edit a plan, adding more than one location
