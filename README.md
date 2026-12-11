@@ -1,6 +1,5 @@
 # table of contents
 ## [about](#weatherplanner)
-#### - 
 ## [developer manual](#developer-manual)
 #### - [overview](#overview)
 #### - [installation](#installation)
