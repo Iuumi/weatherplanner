@@ -68,16 +68,21 @@ create table if not exists plans (
 
 - pushing to your github will cause vercel to redeploy, which would allow you to view live changes there
 
-## tests
-1. weather planner should be able to make a plan with
-- one location
-- two locations
+## api tests
 
-2. when making multiple plans, you should be able to
-- view them upon clicking 'view forecast'
-- delete them by clicking 'delete'
-
-3. upon refresh, old plans should continue to be populated in the 'Plans' tab
+api tests were done with insomnia
+- get: 'https://weatherplanner-d3mi.vercel.app/api/plans'
+- get: 'https://weatherplanner-d3mi.vercel.app/api/weather?city=Baltimore'
+- post: 'https://weatherplanner-d3mi.vercel.app/api/plans'
+body should be set to 'json' with the following in it:
+```
+{
+  "planName": "Hiking trip",
+  "location": "College Park",
+  "start": "2026-12-16",
+  "end": "2026-12-20"
+}
+```
 
 ## api
 
