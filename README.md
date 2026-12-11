@@ -76,7 +76,7 @@ create table if not exists plans (
 ## api
 
 #### `GET /api/weather?city=<name>`
-Looks up the city's coordinates (Open-Meteo geocoding) and returns the daily forecast in °F.
+looks up the city's coordinates and returns the daily forecast in fahrenheit.
  
 - **Query parameters:** `city` (required)
 - **Success (200):**
@@ -102,13 +102,12 @@ returns all saved plans from the database.
 #### `POST /api/plans`
 saves a new plan to the database.
 - **body (JSON):** `[planName, locations, startDate, endDate]`
-- **success (200):** the saved rows
+- **success (200):** the saved row(s)
 - **errors:** `400` invalid input, `500` database error
 
 
 
 ## known bugs
 - rain chance will be null for far off dates
-- plans are added into one database currently, so right now this site is best run locally
-
+- plans are added into one database currently, so right now this site is not ready to be released to the public
 - roadmap: adding accounts, being able to edit a plan, adding more than one location
