@@ -16,7 +16,7 @@ weatherplanner can be used for...
 - planning hikes: weather in your area and at your trail
 - planning travel trips: weather in your area and a different country
 
-# target browsers
+## target browsers
 
 weatherplanner is designed for desktop viewing on chrome, firefox, edge, and safari. the website has not been designed with mobile in mind. 
 
